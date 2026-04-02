@@ -6,356 +6,212 @@
 <title>SSA101 – Study Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0d0f14;
-    --surface: #151820;
-    --surface2: #1c2030;
-    --border: #2a2f3e;
-    --accent: #f5c842;
-    --accent2: #4ecca3;
-    --text: #e8eaf2;
-    --muted: #6b7280;
-    --correct: #22c55e;
-    --wrong: #ef4444;
-    --radius: 14px;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  body::before {
-    content:'';
-    position:fixed; inset:0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(245,200,66,.07) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(78,204,163,.06) 0%, transparent 60%);
-    pointer-events:none; z-index:0;
-  }
+:root {
+  --bg:#0d0f14; --surface:#151820; --surface2:#1c2030; --border:#2a2f3e;
+  --accent:#f5c842; --accent2:#4ecca3; --text:#e8eaf2; --muted:#6b7280;
+  --correct:#22c55e; --wrong:#ef4444; --warn:#f59e0b; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(245,200,66,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 90%,rgba(78,204,163,.06) 0%,transparent 60%);pointer-events:none;z-index:0;}
 
-  /* ─── Header ─── */
-  header {
-    position:relative; z-index:1;
-    padding: 36px 24px 0;
-    text-align:center;
-  }
-  .badge {
-    display:inline-block;
-    background:rgba(245,200,66,.12);
-    border:1px solid rgba(245,200,66,.3);
-    color:var(--accent);
-    font-size:11px; font-weight:600;
-    letter-spacing:.12em; text-transform:uppercase;
-    padding:5px 14px; border-radius:100px;
-    margin-bottom:14px;
-  }
-  h1 {
-    font-family:'Playfair Display',serif;
-    font-size:clamp(26px,5vw,48px);
-    font-weight:900; line-height:1.1;
-    margin-bottom:8px;
-  }
-  h1 span { color:var(--accent); }
-  .subtitle { color:var(--muted); font-size:14px; margin-bottom:28px; }
+/* HEADER */
+header{position:relative;z-index:1;padding:34px 24px 0;text-align:center;}
+.badge{display:inline-block;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.3);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:13px;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,46px);font-weight:900;line-height:1.1;margin-bottom:7px;}
+h1 span{color:var(--accent);}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:24px;}
 
-  /* ─── Tab switcher ─── */
-  .tab-bar {
-    position:relative; z-index:1;
-    display:flex; justify-content:center;
-    gap:8px; margin-bottom:28px;
-  }
-  .tab-btn {
-    background:var(--surface);
-    border:1.5px solid var(--border);
-    color:var(--muted);
-    font-family:'DM Sans',sans-serif;
-    font-size:14px; font-weight:600;
-    padding:9px 28px; border-radius:100px;
-    cursor:pointer; transition:all .2s;
-  }
-  .tab-btn:hover { border-color:var(--accent); color:var(--accent); }
-  .tab-btn.active {
-    background:var(--accent);
-    border-color:var(--accent);
-    color:#000;
-  }
+/* TAB BAR */
+.tab-bar{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin-bottom:26px;padding:0 16px;flex-wrap:wrap;}
+.tab-btn{background:var(--surface);border:1.5px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:9px 24px;border-radius:100px;cursor:pointer;transition:all .2s;}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent);}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#000;}
 
-  /* ─── Shared controls ─── */
-  .controls {
-    position:relative; z-index:1;
-    max-width:820px; margin:0 auto 22px;
-    padding:0 20px;
-    display:flex; flex-wrap:wrap;
-    gap:10px; align-items:center; justify-content:space-between;
-  }
-  .filter-group { display:flex; gap:8px; flex-wrap:wrap; }
-  .filter-btn {
-    background:var(--surface);
-    border:1px solid var(--border);
-    color:var(--muted);
-    font-family:'DM Sans',sans-serif;
-    font-size:13px; font-weight:500;
-    padding:6px 14px; border-radius:100px;
-    cursor:pointer; transition:all .2s;
-  }
-  .filter-btn:hover { border-color:var(--accent); color:var(--accent); }
-  .filter-btn.active { background:var(--accent); border-color:var(--accent); color:#000; }
-  .icon-btn {
-    background:var(--surface2);
-    border:1px solid var(--border);
-    color:var(--muted);
-    font-family:'DM Sans',sans-serif;
-    font-size:13px; font-weight:500;
-    padding:6px 14px; border-radius:8px;
-    cursor:pointer; transition:all .2s;
-    display:flex; align-items:center; gap:5px;
-  }
-  .icon-btn:hover { border-color:var(--accent2); color:var(--accent2); }
+/* CONTROLS */
+.controls{position:relative;z-index:1;max-width:820px;margin:0 auto 20px;padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+.filter-group{display:flex;gap:7px;flex-wrap:wrap;}
+.filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 13px;border-radius:100px;cursor:pointer;transition:all .2s;}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent);}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#000;}
+.icon-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:6px 13px;border-radius:8px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.icon-btn:hover{border-color:var(--accent2);color:var(--accent2);}
 
-  /* ─── Progress bar ─── */
-  .progress-wrap {
-    max-width:820px; margin:0 auto 18px; padding:0 20px;
-    position:relative; z-index:1;
-  }
-  .progress-track { height:4px; background:var(--surface2); border-radius:99px; overflow:hidden; }
-  .progress-fill {
-    height:100%;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    border-radius:99px; transition:width .4s ease; width:0%;
-  }
-  .progress-label {
-    display:flex; justify-content:space-between;
-    font-size:11px; color:var(--muted); margin-top:5px; letter-spacing:.04em;
-  }
+/* PROGRESS */
+.progress-wrap{max-width:820px;margin:0 auto 16px;padding:0 20px;position:relative;z-index:1;}
+.progress-track{height:4px;background:var(--surface2);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s ease;width:0%;}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px;}
 
-  /* ══════════════════════════════
-     QUIZ MODE
-  ══════════════════════════════ */
-  #quizSection { display:block; }
-  #quizContainer {
-    max-width:820px; margin:0 auto; padding:0 20px 80px;
-    position:relative; z-index:1;
-  }
-  .q-card {
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:26px 26px 20px;
-    margin-bottom:14px;
-    animation:slideIn .35s ease both;
-  }
-  @keyframes slideIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-  .q-card:hover { border-color:#3a4055; }
-  .q-meta { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  .q-num {
-    font-size:11px; font-weight:700; color:#000;
-    background:var(--accent); padding:3px 9px; border-radius:6px;
-  }
-  .q-chapter {
-    font-size:11px; color:var(--muted);
-    background:var(--surface2); border:1px solid var(--border);
-    padding:3px 9px; border-radius:6px;
-  }
-  .q-status-icon { margin-left:auto; font-size:17px; transition:opacity .2s; }
-  .q-text { font-size:15px; font-weight:500; line-height:1.65; margin-bottom:16px; color:#d4d8e8; }
-  .options { display:grid; gap:8px; }
-  .opt {
-    display:flex; align-items:flex-start; gap:11px;
-    background:var(--surface2); border:1.5px solid var(--border);
-    border-radius:10px; padding:11px 15px;
-    cursor:pointer; transition:all .18s; text-align:left;
-  }
-  .opt:hover:not(.disabled) { border-color:rgba(245,200,66,.5); background:rgba(245,200,66,.04); }
-  .opt-letter {
-    flex-shrink:0; width:25px; height:25px; border-radius:7px;
-    background:var(--surface); border:1.5px solid var(--border);
-    display:flex; align-items:center; justify-content:center;
-    font-size:11px; font-weight:700; color:var(--muted);
-    transition:all .18s; margin-top:1px;
-  }
-  .opt-text { font-size:13.5px; line-height:1.5; color:#c5c9d8; }
-  .opt.selected { border-color:var(--accent); background:rgba(245,200,66,.06); }
-  .opt.selected .opt-letter { background:var(--accent); border-color:var(--accent); color:#000; }
-  .opt.correct { border-color:var(--correct); background:rgba(34,197,94,.07); }
-  .opt.correct .opt-letter { background:var(--correct); border-color:var(--correct); color:#fff; }
-  .opt.correct .opt-text { color:#86efac; }
-  .opt.wrong { border-color:var(--wrong); background:rgba(239,68,68,.07); }
-  .opt.wrong .opt-letter { background:var(--wrong); border-color:var(--wrong); color:#fff; }
-  .opt.wrong .opt-text { color:#fca5a5; }
-  .opt.disabled { pointer-events:none; opacity:.6; }
-  .opt.correct.disabled, .opt.wrong.disabled { opacity:1; }
+/* QUIZ CARDS */
+#quizContainer{max-width:820px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 24px 18px;margin-bottom:13px;animation:slideIn .3s ease both;}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-card:hover{border-color:#3a4055;}
+.q-meta{display:flex;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.q-num{font-size:11px;font-weight:700;color:#000;background:var(--accent);padding:3px 9px;border-radius:6px;}
+.q-chapter{font-size:11px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:3px 9px;border-radius:6px;}
+.q-status-icon{margin-left:auto;font-size:17px;transition:opacity .2s;}
+.q-text{font-size:15px;font-weight:500;line-height:1.65;margin-bottom:15px;color:#d4d8e8;}
+.options{display:grid;gap:7px;}
+.opt{display:flex;align-items:flex-start;gap:11px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer;transition:all .18s;text-align:left;}
+.opt:hover:not(.disabled){border-color:rgba(245,200,66,.5);background:rgba(245,200,66,.04);}
+.opt-letter{flex-shrink:0;width:24px;height:24px;border-radius:7px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);transition:all .18s;margin-top:1px;}
+.opt-text{font-size:13.5px;line-height:1.5;color:#c5c9d8;}
+.opt.correct{border-color:var(--correct);background:rgba(34,197,94,.07);}
+.opt.correct .opt-letter{background:var(--correct);border-color:var(--correct);color:#fff;}
+.opt.correct .opt-text{color:#86efac;}
+.opt.wrong{border-color:var(--wrong);background:rgba(239,68,68,.07);}
+.opt.wrong .opt-letter{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+.opt.wrong .opt-text{color:#fca5a5;}
+.opt.disabled{pointer-events:none;opacity:.6;}
+.opt.correct.disabled,.opt.wrong.disabled{opacity:1;}
 
-  /* ══════════════════════════════
-     FLASHCARD MODE
-  ══════════════════════════════ */
-  #flashSection { display:none; }
-  .fc-wrapper {
-    max-width:680px; margin:0 auto; padding:0 20px 80px;
-    position:relative; z-index:1;
-  }
+/* FLASHCARD */
+.fc-wrapper{max-width:660px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
+.fc-stats{display:flex;gap:9px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;}
+.fc-stat-pill{background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:500;padding:5px 13px;border-radius:8px;display:flex;gap:6px;align-items:center;}
+.fc-stat-pill .dot{width:8px;height:8px;border-radius:50%;}
+.fc-scene{perspective:1200px;height:300px;cursor:pointer;margin-bottom:18px;user-select:none;}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);border-radius:18px;}
+.fc-card.flipped{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 32px;text-align:center;}
+.fc-front{background:var(--surface);border:1.5px solid var(--border);}
+.fc-back{background:linear-gradient(135deg,#151c2e 0%,#0f1d1a 100%);border:1.5px solid rgba(78,204,163,.35);transform:rotateY(180deg);}
+.fc-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;padding:4px 12px;border-radius:100px;}
+.fc-front .fc-label{background:rgba(245,200,66,.12);color:var(--accent);}
+.fc-back .fc-label{background:rgba(78,204,163,.12);color:var(--accent2);}
+.fc-qnum{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.fc-question{font-size:15px;font-weight:500;line-height:1.6;color:#d4d8e8;}
+.fc-answer{font-size:14.5px;font-weight:600;line-height:1.55;color:#a7f3d0;}
+.fc-hint{position:absolute;bottom:14px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;}
+.nav-btn{background:var(--surface);border:1.5px solid var(--border);color:var(--text);font-size:20px;width:46px;height:46px;border-radius:12px;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center;}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05);}
+.nav-btn:disabled{opacity:.3;cursor:default;transform:none;}
+.fc-counter{font-size:15px;font-weight:600;min-width:85px;text-align:center;}
+.fc-counter span{color:var(--accent);}
+.fc-rate{display:flex;gap:9px;justify-content:center;margin-bottom:14px;}
+.rate-btn{flex:1;max-width:150px;padding:10px;border-radius:10px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.rate-btn.knew{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3);color:#86efac;}
+.rate-btn.knew:hover{background:rgba(34,197,94,.18);border-color:var(--correct);}
+.rate-btn.forgot{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);color:#fca5a5;}
+.rate-btn.forgot:hover{background:rgba(239,68,68,.18);border-color:var(--wrong);}
 
-  /* big card */
-  .fc-scene {
-    perspective:1200px;
-    height:320px;
-    cursor:pointer;
-    margin-bottom:24px;
-    user-select:none;
-  }
-  .fc-card {
-    width:100%; height:100%;
-    position:relative;
-    transform-style:preserve-3d;
-    transition:transform .55s cubic-bezier(.4,0,.2,1);
-    border-radius:18px;
-  }
-  .fc-card.flipped { transform:rotateY(180deg); }
-  .fc-front, .fc-back {
-    position:absolute; inset:0;
-    backface-visibility:hidden;
-    border-radius:18px;
-    display:flex; flex-direction:column;
-    align-items:center; justify-content:center;
-    padding:32px 36px;
-    text-align:center;
-  }
-  .fc-front {
-    background:var(--surface);
-    border:1.5px solid var(--border);
-  }
-  .fc-back {
-    background:linear-gradient(135deg, #151c2e 0%, #0f1d1a 100%);
-    border:1.5px solid rgba(78,204,163,.35);
-    transform:rotateY(180deg);
-  }
-  .fc-label {
-    font-size:10px; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; margin-bottom:16px;
-    padding:4px 12px; border-radius:100px;
-  }
-  .fc-front .fc-label { background:rgba(245,200,66,.12); color:var(--accent); }
-  .fc-back .fc-label { background:rgba(78,204,163,.12); color:var(--accent2); }
-  .fc-qnum {
-    font-size:11px; color:var(--muted);
-    margin-bottom:12px;
-  }
-  .fc-question {
-    font-size:16px; font-weight:500; line-height:1.6;
-    color:#d4d8e8;
-  }
-  .fc-answer {
-    font-size:15px; font-weight:600; line-height:1.55;
-    color:#a7f3d0;
-  }
-  .fc-hint {
-    position:absolute; bottom:16px;
-    font-size:11px; color:var(--muted);
-    display:flex; align-items:center; gap:5px;
-  }
+/* ══════════════════════════
+   EXAM MODE
+══════════════════════════ */
+#examSection{display:none;}
 
-  /* nav buttons */
-  .fc-nav {
-    display:flex; align-items:center; justify-content:center;
-    gap:14px; margin-bottom:20px;
-  }
-  .nav-btn {
-    background:var(--surface);
-    border:1.5px solid var(--border);
-    color:var(--text);
-    font-family:'DM Sans',sans-serif;
-    font-size:20px; font-weight:600;
-    width:48px; height:48px; border-radius:12px;
-    cursor:pointer; transition:all .18s;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .nav-btn:hover { border-color:var(--accent); color:var(--accent); transform:scale(1.05); }
-  .nav-btn:disabled { opacity:.3; cursor:default; transform:none; }
-  .fc-counter {
-    font-size:15px; font-weight:600;
-    min-width:90px; text-align:center;
-    color:var(--text);
-  }
-  .fc-counter span { color:var(--accent); }
+/* Setup screen */
+#examSetup{max-width:560px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
+.setup-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;}
+.setup-card h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px;}
+.setup-card p{color:var(--muted);font-size:13px;margin-bottom:28px;}
+.setup-group{margin-bottom:24px;}
+.setup-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block;}
+.setup-options{display:flex;gap:8px;flex-wrap:wrap;}
+.setup-opt{background:var(--surface2);border:1.5px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:8px 18px;border-radius:9px;cursor:pointer;transition:all .2s;}
+.setup-opt:hover{border-color:var(--accent);color:var(--accent);}
+.setup-opt.active{background:rgba(245,200,66,.12);border-color:var(--accent);color:var(--accent);}
+.start-btn{width:100%;padding:14px;background:var(--accent);color:#000;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;border:none;border-radius:11px;cursor:pointer;transition:transform .15s,opacity .15s;margin-top:8px;}
+.start-btn:hover{transform:translateY(-2px);opacity:.92;}
 
-  /* rating row */
-  .fc-rate {
-    display:flex; gap:10px; justify-content:center; margin-bottom:16px;
-  }
-  .rate-btn {
-    flex:1; max-width:160px;
-    padding:10px;
-    border-radius:10px;
-    border:1.5px solid var(--border);
-    font-family:'DM Sans',sans-serif;
-    font-size:13px; font-weight:600;
-    cursor:pointer; transition:all .18s;
-    display:flex; align-items:center; justify-content:center; gap:6px;
-  }
-  .rate-btn.knew {
-    background:rgba(34,197,94,.08); border-color:rgba(34,197,94,.3);
-    color:#86efac;
-  }
-  .rate-btn.knew:hover { background:rgba(34,197,94,.18); border-color:var(--correct); }
-  .rate-btn.forgot {
-    background:rgba(239,68,68,.08); border-color:rgba(239,68,68,.3);
-    color:#fca5a5;
-  }
-  .rate-btn.forgot:hover { background:rgba(239,68,68,.18); border-color:var(--wrong); }
+/* Exam running screen */
+#examRunning{display:none;max-width:680px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
 
-  /* mini stat row */
-  .fc-stats {
-    display:flex; gap:10px; justify-content:center; margin-bottom:10px;
-  }
-  .fc-stat-pill {
-    background:var(--surface); border:1px solid var(--border);
-    font-size:12px; font-weight:500;
-    padding:5px 14px; border-radius:8px;
-    display:flex; gap:6px; align-items:center;
-  }
-  .fc-stat-pill .dot { width:8px; height:8px; border-radius:50%; }
+/* Exam top bar */
+.exam-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap;}
+.exam-info{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.exam-chip{background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:600;padding:6px 14px;border-radius:8px;display:flex;align-items:center;gap:6px;}
+.exam-chip .dot{width:8px;height:8px;border-radius:50%;}
 
-  /* finish banner */
-  #finishBanner, #fcFinishBanner {
-    display:none;
-    background:linear-gradient(135deg,#151820,#1c2030);
-    border:1px solid rgba(245,200,66,.35);
-    border-radius:var(--radius);
-    padding:36px 28px; text-align:center;
-    margin:0 20px 40px; max-width:820px;
-    animation:slideIn .4s ease;
-  }
-  #finishBanner { margin:0 auto 60px; }
-  #fcFinishBanner { max-width:680px; margin:0 auto 60px; }
-  .finish-h2 {
-    font-family:'Playfair Display',serif;
-    font-size:28px; font-weight:900;
-    margin-bottom:10px;
-  }
-  .finish-h2 span { color:var(--accent); }
-  .finish-p { color:var(--muted); font-size:14px; margin-bottom:20px; }
-  .reset-btn {
-    background:var(--accent); color:#000;
-    font-family:'DM Sans',sans-serif;
-    font-size:14px; font-weight:700;
-    padding:11px 28px; border-radius:10px; border:none;
-    cursor:pointer; transition:transform .15s, opacity .15s;
-    margin:4px;
-  }
-  .reset-btn:hover { transform:translateY(-2px); opacity:.9; }
-  .reset-btn.secondary {
-    background:var(--surface2); color:var(--text);
-    border:1px solid var(--border);
-  }
+/* Timer */
+.timer-wrap{display:flex;align-items:center;gap:8px;}
+#examTimerDisplay{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--accent);min-width:72px;text-align:right;transition:color .3s;}
+#examTimerDisplay.warn{color:var(--warn);}
+#examTimerDisplay.danger{color:var(--wrong);animation:pulse .6s infinite alternate;}
+@keyframes pulse{from{opacity:1}to{opacity:.5}}
 
-  @media(max-width:600px){
-    .fc-scene { height:260px; }
-    .fc-question { font-size:14px; }
-    .fc-front, .fc-back { padding:24px 20px; }
-    .controls { flex-direction:column; align-items:flex-start; }
-  }
+/* Exam progress */
+.exam-prog-row{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap;}
+.exam-dot{width:10px;height:10px;border-radius:3px;background:var(--surface2);transition:background .3s;}
+.exam-dot.current{background:var(--accent);}
+.exam-dot.correct-dot{background:var(--correct);}
+.exam-dot.wrong-dot{background:var(--wrong);}
+.exam-dot.review-dot{background:#a78bfa;}
+
+/* Single exam question */
+.exam-qcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 26px 22px;animation:slideIn .3s ease;}
+.exam-qmeta{display:flex;align-items:center;gap:9px;margin-bottom:13px;flex-wrap:wrap;}
+.exam-qnum{font-size:11px;font-weight:700;color:#000;background:var(--accent);padding:3px 9px;border-radius:6px;}
+.exam-ch{font-size:11px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:3px 9px;border-radius:6px;}
+/* REVIEW badge */
+.review-badge{font-size:11px;font-weight:700;color:#a78bfa;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);padding:3px 10px;border-radius:6px;display:flex;align-items:center;gap:4px;animation:badgePop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes badgePop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.exam-qtext{font-size:15.5px;font-weight:500;line-height:1.65;margin-bottom:17px;color:#d4d8e8;}
+.exam-options{display:grid;gap:8px;}
+
+/* Next button */
+.exam-next-btn{width:100%;margin-top:16px;padding:13px;background:var(--accent);color:#000;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;border:none;border-radius:11px;cursor:pointer;transition:all .18s;display:none;}
+.exam-next-btn:hover{opacity:.9;}
+
+/* Explanation box */
+.exam-explain{background:rgba(78,204,163,.06);border:1px solid rgba(78,204,163,.25);border-radius:10px;padding:13px 16px;margin-top:13px;font-size:13px;color:#a7f3d0;line-height:1.6;display:none;}
+
+/* RESULTS */
+#examResults{display:none;max-width:680px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
+.result-hero{background:linear-gradient(135deg,#151820,#1c2030);border:1px solid rgba(245,200,66,.3);border-radius:var(--radius);padding:36px 28px;text-align:center;margin-bottom:20px;animation:slideIn .4s ease;}
+.result-hero h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;margin-bottom:8px;}
+.result-hero h2 span{color:var(--accent);}
+.result-hero p{color:var(--muted);font-size:14px;margin-bottom:22px;}
+.result-ring-wrap{display:flex;justify-content:center;margin-bottom:22px;}
+.result-ring{position:relative;width:120px;height:120px;}
+.result-ring svg{transform:rotate(-90deg);}
+.result-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.result-ring-pct{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--accent);}
+.result-ring-label{font-size:11px;color:var(--muted);}
+.result-stats-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+.result-stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 18px;text-align:center;min-width:100px;}
+.result-stat .val{font-size:22px;font-weight:700;font-family:'Playfair Display',serif;}
+.result-stat .lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.result-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.result-btn{padding:10px 22px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;border:none;}
+.result-btn.primary{background:var(--accent);color:#000;}
+.result-btn.primary:hover{opacity:.9;transform:translateY(-1px);}
+.result-btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.result-btn.secondary:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* Result breakdown */
+.result-breakdown{margin-top:4px;}
+.result-breakdown h3{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;padding:0 4px;}
+.rb-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 16px;margin-bottom:8px;animation:slideIn .3s ease both;}
+.rb-item:hover{border-color:#3a4055;}
+.rb-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.rb-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+.rb-qtext{font-size:13.5px;font-weight:500;color:#d4d8e8;line-height:1.5;flex:1;}
+.rb-answers{display:flex;flex-direction:column;gap:5px;}
+.rb-ans{font-size:12.5px;padding:6px 12px;border-radius:7px;line-height:1.4;}
+.rb-ans.correct-ans{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#86efac;}
+.rb-ans.wrong-ans{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:#fca5a5;text-decoration:line-through;opacity:.8;}
+.rb-review-tag{font-size:10px;color:#a78bfa;font-weight:700;margin-top:3px;}
+
+/* Finish banners (shared) */
+.finish-banner{display:none;background:linear-gradient(135deg,#151820,#1c2030);border:1px solid rgba(245,200,66,.35);border-radius:var(--radius);padding:34px 26px;text-align:center;max-width:820px;margin:0 auto 60px;animation:slideIn .4s ease;}
+.finish-h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:9px;}
+.finish-h2 span{color:var(--accent);}
+.finish-p{color:var(--muted);font-size:13.5px;margin-bottom:18px;}
+.reset-btn{background:var(--accent);color:#000;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;padding:10px 24px;border-radius:10px;border:none;cursor:pointer;transition:transform .15s,opacity .15s;margin:3px;}
+.reset-btn:hover{transform:translateY(-2px);opacity:.9;}
+.reset-btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+
+@media(max-width:600px){
+  .fc-scene{height:250px;}
+  .fc-question{font-size:14px;}
+  .fc-front,.fc-back{padding:22px 18px;}
+  .controls{flex-direction:column;align-items:flex-start;}
+  .exam-topbar{flex-direction:column;align-items:flex-start;}
+}
 </style>
 </head>
 <body>
@@ -363,16 +219,18 @@
 <header>
   <div class="badge">OpenStax · College Success</div>
   <h1>SSA101 <span>Study Hub</span></h1>
-  <p class="subtitle">92 questions · Quiz + Flashcard mode</p>
+  <p class="subtitle">92 questions · 3 study modes</p>
 </header>
 
-<!-- Tab switcher -->
 <div class="tab-bar">
   <button class="tab-btn active" onclick="switchTab('quiz')">📝 Quiz</button>
   <button class="tab-btn" onclick="switchTab('flash')">🃏 Flashcard</button>
+  <button class="tab-btn" onclick="switchTab('exam')">🎯 Exam</button>
 </div>
 
-<!-- ══════════ QUIZ SECTION ══════════ -->
+<!-- ══════════════════════════════════════════
+     QUIZ
+══════════════════════════════════════════ -->
 <div id="quizSection">
   <div class="controls">
     <div class="filter-group">
@@ -391,16 +249,18 @@
     </div>
   </div>
   <div id="quizContainer"></div>
-  <div id="finishBanner">
+  <div class="finish-banner" id="quizFinishBanner">
     <div class="finish-h2">Quiz <span>Complete!</span> 🎉</div>
     <p class="finish-p" id="quizFinalMsg"></p>
     <button class="reset-btn" onclick="resetQuiz()">🔄 Try Again</button>
-    <button class="reset-btn secondary" onclick="switchTab('flash')">🃏 Switch to Flashcard</button>
+    <button class="reset-btn secondary" onclick="switchTab('exam')">🎯 Take an Exam</button>
   </div>
 </div>
 
-<!-- ══════════ FLASHCARD SECTION ══════════ -->
-<div id="flashSection">
+<!-- ══════════════════════════════════════════
+     FLASHCARD
+══════════════════════════════════════════ -->
+<div id="flashSection" style="display:none;">
   <div class="controls">
     <div class="filter-group">
       <button class="filter-btn active" onclick="filterFC('all',this)">All (92)</button>
@@ -412,16 +272,12 @@
       <button class="icon-btn" onclick="resetFC()">↺ Reset</button>
     </div>
   </div>
-
   <div class="fc-wrapper">
-    <!-- stats -->
     <div class="fc-stats">
       <div class="fc-stat-pill"><span class="dot" style="background:#22c55e"></span>Knew: <strong id="fcKnewCount">0</strong></div>
       <div class="fc-stat-pill"><span class="dot" style="background:#ef4444"></span>Review: <strong id="fcForgotCount">0</strong></div>
       <div class="fc-stat-pill"><span class="dot" style="background:#6b7280"></span>Unseen: <strong id="fcUnseenCount">92</strong></div>
     </div>
-
-    <!-- card -->
     <div class="fc-scene" onclick="flipCard()">
       <div class="fc-card" id="fcCard">
         <div class="fc-front">
@@ -437,36 +293,152 @@
         </div>
       </div>
     </div>
-
-    <!-- rating -->
     <div class="fc-rate">
       <button class="rate-btn forgot" onclick="rateCard('forgot')">✗ Didn't know</button>
       <button class="rate-btn knew" onclick="rateCard('knew')">✓ Knew it!</button>
     </div>
-
-    <!-- nav -->
     <div class="fc-nav">
       <button class="nav-btn" id="fcPrev" onclick="fcMove(-1)">‹</button>
       <div class="fc-counter"><span id="fcCurrent">1</span> / <span id="fcTotal">92</span></div>
       <button class="nav-btn" id="fcNext" onclick="fcMove(1)">›</button>
     </div>
   </div>
-
-  <div id="fcFinishBanner">
+  <div class="finish-banner" id="fcFinishBanner" style="max-width:660px;">
     <div class="finish-h2">Deck <span>Complete!</span> 🎓</div>
     <p class="finish-p" id="fcFinalMsg"></p>
     <button class="reset-btn" onclick="resetFC()">🔄 Restart Deck</button>
-    <button class="reset-btn secondary" onclick="reviewWrong()">🔁 Review Missed Only</button>
+    <button class="reset-btn secondary" onclick="reviewMissedFC()">🔁 Review Missed Only</button>
   </div>
 </div>
 
+<!-- ══════════════════════════════════════════
+     EXAM
+══════════════════════════════════════════ -->
+<div id="examSection" style="display:none;">
+
+  <!-- SETUP -->
+  <div id="examSetup">
+    <div class="setup-card">
+      <h2>🎯 Exam Mode</h2>
+      <p>Set up your mock exam — then answer all questions before submitting.</p>
+
+      <div class="setup-group">
+        <span class="setup-label">Number of questions</span>
+        <div class="setup-options" id="numOpts">
+          <button class="setup-opt" onclick="setNum(10,this)">10</button>
+          <button class="setup-opt active" onclick="setNum(20,this)">20</button>
+          <button class="setup-opt" onclick="setNum(30,this)">30</button>
+          <button class="setup-opt" onclick="setNum(50,this)">50</button>
+          <button class="setup-opt" onclick="setNum(92,this)">All 92</button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <span class="setup-label">Time limit</span>
+        <div class="setup-options" id="timeOpts">
+          <button class="setup-opt" onclick="setTime(5,this)">5 min</button>
+          <button class="setup-opt" onclick="setTime(10,this)">10 min</button>
+          <button class="setup-opt active" onclick="setTime(15,this)">15 min</button>
+          <button class="setup-opt" onclick="setTime(20,this)">20 min</button>
+          <button class="setup-opt" onclick="setTime(30,this)">30 min</button>
+          <button class="setup-opt" onclick="setTime(0,this)">No limit</button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <span class="setup-label">Spaced Repetition</span>
+        <div class="setup-options" id="srOpts">
+          <button class="setup-opt active" onclick="setSR(true,this)">✦ Enabled</button>
+          <button class="setup-opt" onclick="setSR(false,this)">Off</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">When enabled, questions you answered wrong in previous quizzes/exams will be re-queued and marked <span style="color:#a78bfa;font-weight:700">📌 Review</span>.</p>
+      </div>
+
+      <button class="start-btn" onclick="startExam()">Start Exam →</button>
+    </div>
+  </div>
+
+  <!-- RUNNING -->
+  <div id="examRunning">
+    <div class="exam-topbar">
+      <div class="exam-info">
+        <div class="exam-chip">
+          <span class="dot" style="background:var(--accent)"></span>
+          <span id="examQLabel">Q 1 / 20</span>
+        </div>
+        <div class="exam-chip">
+          <span class="dot" style="background:var(--correct)"></span>
+          <span>✓ <span id="examCorrectCount">0</span></span>
+        </div>
+        <div class="exam-chip">
+          <span class="dot" style="background:var(--wrong)"></span>
+          <span>✗ <span id="examWrongCount">0</span></span>
+        </div>
+        <div class="exam-chip" id="examSRBadgeWrap" style="display:none;">
+          <span style="color:#a78bfa;font-size:11px;font-weight:700;">📌 Review queue: <span id="examSRCount">0</span></span>
+        </div>
+      </div>
+      <div class="timer-wrap">
+        <span style="font-size:12px;color:var(--muted);">⏱</span>
+        <div id="examTimerDisplay">--:--</div>
+      </div>
+    </div>
+
+    <!-- dot row -->
+    <div class="exam-prog-row" id="examDotRow"></div>
+
+    <!-- question card -->
+    <div class="exam-qcard" id="examQCard">
+      <div class="exam-qmeta" id="examQMeta"></div>
+      <div class="exam-qtext" id="examQText"></div>
+      <div class="exam-options" id="examQOpts"></div>
+      <div class="exam-explain" id="examExplain"></div>
+      <button class="exam-next-btn" id="examNextBtn" onclick="examNext()">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="examResults">
+    <div class="result-hero">
+      <div class="result-ring-wrap">
+        <div class="result-ring">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface2)" stroke-width="10"/>
+            <circle id="resultArc" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+          </svg>
+          <div class="result-ring-text">
+            <div class="result-ring-pct" id="resultPct">0%</div>
+            <div class="result-ring-label">Score</div>
+          </div>
+        </div>
+      </div>
+      <h2>Exam <span>Results</span></h2>
+      <p class="finish-p" id="resultMsg"></p>
+      <div class="result-stats-row">
+        <div class="result-stat"><div class="val" id="rTotal" style="color:var(--accent)">0</div><div class="lbl">Total Qs</div></div>
+        <div class="result-stat"><div class="val" id="rCorrect" style="color:var(--correct)">0</div><div class="lbl">Correct</div></div>
+        <div class="result-stat"><div class="val" id="rWrong" style="color:var(--wrong)">0</div><div class="lbl">Wrong</div></div>
+        <div class="result-stat"><div class="val" id="rTime" style="color:var(--accent2)">—</div><div class="lbl">Time used</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="result-btn primary" onclick="retakeExam()">🔄 Retake</button>
+        <button class="result-btn secondary" onclick="showExamSetup()">⚙ New Setup</button>
+        <button class="result-btn secondary" onclick="switchTab('flash')">🃏 Flashcard</button>
+      </div>
+    </div>
+    <div class="result-breakdown">
+      <h3>Question Breakdown</h3>
+      <div id="resultBreakdownList"></div>
+    </div>
+  </div>
+
+</div><!-- /examSection -->
+
 <script>
-/* ═══════════════════════════════════════
-   DATA
-═══════════════════════════════════════ */
-const QUESTIONS = [
+/* ═══════ DATA ═══════ */
+const QUESTIONS=[
   {id:1,ch:"1.3",q:"What is the recommended task regarding reading before a class session begins?",opts:["Read the summary of the chapter only to save time","Wait until after the lecture to read so you understand the context better","Read the assigned material to make the lecture and complex concepts easier to follow","Skim the bolded terms and look at the graphics"],ans:2},
-  {id:2,ch:"1.3",q:"During a class, what type of questions should a student ask to engage in critical thinking?",opts:["Questions about the format of the final exam","Questions that distract the professor to use up class time","Questions for clarification on areas that are confusing","(placeholder)"],ans:2},
+  {id:2,ch:"1.3",q:"During a class, what type of questions should a student ask to engage in critical thinking?",opts:["Questions about the format of the final exam","Questions that distract the professor to use up class time","Questions for clarification on areas that are confusing","(placeholder answer)"],ans:2},
   {id:3,ch:"1.3",q:"What should a student do with their notes immediately after a class session?",opts:["Put them in a folder and do not look at them until the midterm","Review and rewrite them, adding in any missing details or clarifications","Type them out word-for-word to ensure they are neat","Share them immediately with a classmate who missed the lecture"],ans:1},
   {id:4,ch:"1.3",q:"What is the 'simplest way' to manage time according to the text?",opts:["Use a digital calendar with automated reminders","Multitask by doing several assignments at once","Accurately plan how much time a task will take and set aside that amount of time","Prioritize tasks based on which are the most enjoyable"],ans:2},
   {id:5,ch:"3.3",q:"Define the student term 'pulling an all-nighter'.",opts:["Spending the entire night socializing with friends in the dorms","Going without sleep for the entire night to use that time to finish an assignment","Sleeping for more than 12 hours to catch up on rest","Working a late-night shift at a part-time job"],ans:1},
@@ -531,297 +503,464 @@ const QUESTIONS = [
   {id:64,ch:"10.1",q:"According to the text, what is the link between financial health and personal life?",opts:["Financial health only determines what car you drive.","Studies show that people with stronger finances are healthier, happier, have better marriages, and better cognitive functioning.","There is no connection at all.","Having strong finances guarantees you will never be stressed."],ans:1},
   {id:65,ch:"3.4",q:"In the context of 'Knowing Yourself' for time management, how does fatigue affect study?",opts:["It makes you read faster.","It helps your brain absorb information automatically.","If you are tired, your attention and retention will be much poorer than if you were well-rested.","It prevents test anxiety."],ans:2},
   {id:66,ch:"1.2",q:"What is the 'first year experience' described in the Chapter 1 outline?",opts:["A big party held at the end of the school year.","A mandatory physical education course.","A transitional experience that requires academic, cultural, emotional, financial, intellectual, and social adjustments.","A period where grades do not count toward your transcript."],ans:2},
-  {id:67,ch:"AI",q:"In the cases of Ellen Rae and Kris Kashtanova, why did the U.S. Copyright Office grant limited copyright to Rae but completely deny Kashtanova?",opts:["Because Rae used a text-generating AI (ChatGPT) while Kashtanova used an image-generating AI (Midjourney)","Because Rae significantly shifted, arranged, and manipulated the AI-generated outputs, while Kashtanova simply used the raw AI images with minor editing.","Because Rae transparently declared her use of AI tools, whereas Kashtanova deliberately hid her use of the software.","Because ChatGPT allows commercial rights, whereas Midjourney does not."],ans:1},
-  {id:68,ch:"AI",q:"What core principle of U.S. Copyright Law prevents GenAI tools from qualifying as the author of a work?",opts:["Because AI frequently creates derivative works without legal permission from original creators.","Because AI tools are programmed by multiple people, making it impossible to identify a single owner.","Because AI is not human and lacks sentience, and the law only protects intellectual property resulting from a human mind.","Because AI companies refuse to take legal responsibility for their generated outputs."],ans:2},
+  {id:67,ch:"AI",q:"In the cases of Ellen Rae and Kris Kashtanova, why did the U.S. Copyright Office grant limited copyright to Rae but completely deny Kashtanova?",opts:["Because Rae used a text-generating AI while Kashtanova used an image-generating AI","Because Rae significantly shifted, arranged, and manipulated the AI-generated outputs, while Kashtanova simply used the raw AI images with minor editing.","Because Rae declared her use of AI tools while Kashtanova attempted to hide her use of the software.","Because ChatGPT allows commercial rights, whereas Midjourney does not."],ans:1},
+  {id:68,ch:"AI",q:"What core principle of U.S. Copyright Law prevents GenAI tools from qualifying as the author of a work?",opts:["AI frequently creates derivative works without legal permission from original creators.","AI tools are programmed by multiple people, making it impossible to identify a single owner.","AI is not human and lacks sentience, and the law only protects intellectual property resulting from a human mind.","AI companies refuse to take legal responsibility for their generated outputs."],ans:2},
   {id:69,ch:"AI",q:"What does the term \"Hallucinations\" in Large Language Models (LLMs) refer to?",opts:["The AI generating surreal visual images when prompted to create realistic photographs","Users becoming overly dependent on AI and holding unrealistic illusions about its capabilities","The AI producing text responses that sound highly plausible but are actually factually incorrect or entirely fabricated.","The AI misidentifying human faces in facial recognition tools"],ans:2},
-  {id:70,ch:"AI",q:"In the SIFT method used to evaluate the accuracy of information on the internet, what does the letter \"I\" stand for?",opts:["Identify the initial author.","Investigate the source.","Imitate the main claim.","Inform the general public"],ans:1},
+  {id:70,ch:"AI",q:"In the SIFT method, what does the letter \"I\" stand for?",opts:["Identify the initial author.","Investigate the source.","Imitate the main claim.","Inform the general public"],ans:1},
   {id:71,ch:"AI",q:"Based on the study by Liang et al. (2023), which group of students is at the highest risk of being falsely accused by \"AI detectors\"?",opts:["Students possessing advanced English writing skills and an exceptionally rich vocabulary","Minority students who lack digital literacy and have never used any AI tools","Students currently majoring in Computer Science or engineering","Students who are non-native English writers demonstrating lower grammatical variability"],ans:3},
   {id:72,ch:"AI",q:"What is the greatest risk to students' freedom of expression when universities implement \"AI surveillance\" on school-issued devices?",opts:["Devices may experience performance degradation due to background monitoring algorithms","Students' search histories on sensitive topics could be tracked, creating a fear of being criminalized or exposed","A loss of diverse academic thinking because students are restricted to school-recommended databases","Surveillance algorithms cost too much to maintain, leading to increased tuition fees"],ans:1},
-  {id:73,ch:"AI",q:"What is a major negative environmental impact of developing and training Large Language Models (like ChatGPT-4)?",opts:["Complex algorithms deplete the quality of biodiversity data in environmental databases","Data collection causes noise pollution and habitat disruption at server centers","The training process requires continuous operation on specialized hardware for weeks, consuming massive electricity and creating a large carbon footprint","Rapid advancement increases electronic waste due to constant hardware replacements"],ans:2},
-  {id:74,ch:"AI",q:"According to the foundational definitions of AI literacy, how do \"Neural Networks\" primarily function within deep learning systems?",opts:["They explicitly program computers to perform a singular task using rigid rules.","They consist of interconnected nodes organized in layers that process inputs through activation functions to recognize complex patterns","They focus exclusively on the direct interaction between computers and human language through semantic analysis","They generate content by searching the internet for real-time data and synthesizing it instantly"],ans:1},
-  {id:75,ch:"AI",q:"According to the Ebbinghaus Forgetting Curve research, what is the most effective method for successfully storing information in long-term memory?",opts:["Passively re-reading notes and highlighting textbooks for several hours before an exam","Utilizing AI chatbots to write detailed essays so the student can focus on other subjects","Actively recalling the information at strategically spaced intervals just before the brain would otherwise naturally forget it","Relying exclusively on intrinsic motivation to ensure the brain permanently encodes new information"],ans:2},
-  {id:76,ch:"AI",q:"What is a significant technological challenge related to the use of AI detection tools like Turnitin in higher education?",opts:["These tools have proven to be entirely flawless in distinguishing between human and machine writing","These tools are completely incapable of scanning essays submitted through learning management systems","These tools face reliability issues as new software continually emerges to bypass detection by mimicking human writing styles","These tools deliberately alter student submissions to inflate similarity scores and justify academic penalties"],ans:2},
-  {id:77,ch:"AI",q:"In the context of AI-assisted educational assessments, how is \"Criterion Validity\" formally defined?",opts:["It assesses whether the AI tool truly measures the theoretical concept it was originally intended to measure","It examines whether the AI assessment comprehensively covers the entire range of the subject being evaluated","It evaluates whether the overall user interface of the AI tool appears friendly and intuitively aligned with the test goals","It involves directly comparing the results generated by the AI assessment against other proven, established measures or actual real-world outcomes"],ans:3},
+  {id:73,ch:"AI",q:"What is a major negative environmental impact of developing and training Large Language Models?",opts:["Complex algorithms deplete the quality of biodiversity data in environmental databases","Data collection causes noise pollution and habitat disruption at server centers","The training process requires continuous operation on specialized hardware, consuming massive electricity and creating a large carbon footprint","Rapid advancement increases electronic waste due to constant hardware replacements"],ans:2},
+  {id:74,ch:"AI",q:"How do \"Neural Networks\" primarily function within deep learning systems?",opts:["They explicitly program computers to perform a singular task using rigid rules.","They consist of interconnected nodes organized in layers that process inputs through activation functions to recognize complex patterns","They focus exclusively on the direct interaction between computers and human language through semantic analysis","They generate content by searching the internet for real-time data and synthesizing it instantly"],ans:1},
+  {id:75,ch:"AI",q:"According to the Ebbinghaus Forgetting Curve, what is the most effective method for storing information in long-term memory?",opts:["Passively re-reading notes and highlighting textbooks for several hours before an exam","Utilizing AI chatbots to write detailed essays so the student can focus on other subjects","Actively recalling the information at strategically spaced intervals just before the brain would otherwise naturally forget it","Relying exclusively on intrinsic motivation to ensure the brain permanently encodes new information"],ans:2},
+  {id:76,ch:"AI",q:"What is a significant technological challenge related to the use of AI detection tools like Turnitin?",opts:["These tools have proven to be entirely flawless in distinguishing between human and machine writing","These tools are completely incapable of scanning essays submitted through learning management systems","These tools face reliability issues as new software continually emerges to bypass detection by mimicking human writing styles","These tools deliberately alter student submissions to inflate similarity scores and justify academic penalties"],ans:2},
+  {id:77,ch:"AI",q:"How is \"Criterion Validity\" formally defined in the context of AI-assisted educational assessments?",opts:["It assesses whether the AI tool truly measures the theoretical concept it was originally intended to measure","It examines whether the AI assessment comprehensively covers the entire range of the subject being evaluated","It evaluates whether the overall user interface of the AI tool appears friendly and intuitively aligned with the test goals","It involves directly comparing the results generated by the AI assessment against other proven, established measures or actual real-world outcomes"],ans:3},
   {id:78,ch:"AI",q:"How do supporters of generative AI justify the use of copyrighted works in training data under the \"fair use doctrine\"?",opts:["They argue that AI algorithms completely destroy the original market value of copyrighted works","They claim the use is \"non-consumptive\" because the tool learns syntax and context without reproducing the central elements of the original work","They state that original creators forfeit their intellectual property rights once their works are uploaded to public internet servers","They emphasize that the developers use copyrighted materials exclusively for non-profit, government-sponsored educational programs"],ans:1},
   {id:79,ch:"AI",q:"What was the primary ethical issue discovered in the AI-based recruiting tool that Amazon scrapped in 2018?",opts:["The system required candidates to pay processing fees, exacerbating socioeconomic inequalities","The system consistently downgraded the resumes of female candidates because it was trained on ten years of historically male-dominated data","The system utilized unauthorized facial recognition algorithms to monitor candidates during virtual interviews","The system generated fabricated educational backgrounds for numerous applicants"],ans:1},
-  {id:80,ch:"AI",q:"Which of the following is a recommended visual technique for identifying hyper-realistic \"deep fake\" media?",opts:["Trusting the emotional resonance of the media content and relying on social media for fact-checking","Searching for subtle inconsistencies in lighting, shadows, unnatural facial movements, mismatched lip-syncing, and irregular or absent blinking patterns","Assuming that all digital videos featuring politicians or celebrities are fabricated by AI","Using strictly text-based large language models to analyze video files and generate a report on their authenticity"],ans:1},
+  {id:80,ch:"AI",q:"Which visual technique is recommended for identifying hyper-realistic \"deep fake\" media?",opts:["Trusting the emotional resonance of the media content and relying on social media for fact-checking","Searching for subtle inconsistencies in lighting, shadows, unnatural facial movements, mismatched lip-syncing, and irregular or absent blinking patterns","Assuming that all digital videos featuring politicians or celebrities are fabricated by AI","Using strictly text-based large language models to analyze video files and generate a report on their authenticity"],ans:1},
   {id:81,ch:"AI",q:"Which of the following best describes the \"Monitoring\" phase in the Plan-Monitor-Evaluate model of metacognition?",opts:["You are continuously assessing what you have already learned, identifying what you do not yet know, and determining if your current study strategies are working effectively","You are reflecting on how well you met your overall learning objectives after completely finishing a unit of study","You are deciding exactly what material you need to learn for an upcoming exam and selecting the specific active learning strategies you will use","You are reviewing your final exam answers to compare them with the instructor's suggested answers"],ans:0},
-  {id:82,ch:"AI",q:"According to Bloom's Taxonomy, which of the following activities best demonstrates a student operating at the \"Analyze\" level?",opts:["The student interprets the meaning of new information by translating it into their own words and linking it to their background knowledge","The student takes information apart to explore relationships, continuously asks \"why,\" and examines how various components interact to form a complete system","The student uses previously acquired knowledge to perform required tasks and resolve similar problems within a new practical situation","The student integrates various pieces of information to generate a completely new product, perspective, or theoretical framework"],ans:1},
+  {id:82,ch:"AI",q:"According to Bloom's Taxonomy, which activity best demonstrates a student operating at the \"Analyze\" level?",opts:["The student interprets the meaning of new information by translating it into their own words and linking it to their background knowledge","The student takes information apart to explore relationships, continuously asks \"why,\" and examines how various components interact to form a complete system","The student uses previously acquired knowledge to perform required tasks and resolve similar problems within a new practical situation","The student integrates various pieces of information to generate a completely new product, perspective, or theoretical framework"],ans:1},
   {id:83,ch:"AI",q:"Within the Community of Inquiry (CoI) model, what is the primary function of \"Social Presence\" in an online learning environment?",opts:["It requires the instructor to curate content carefully and design meaningful activities for students' professional development","It demands that learners maintain a continuous process of critical thinking to construct new knowledge from course materials","It creates a safe and supportive communication environment where students feel trusted enough to express their ideas and collaborate","It involves the instructor directly answering student questions and challenging their assumptions to help them grow"],ans:2},
   {id:84,ch:"AI",q:"During the \"Storming\" phase of Tuckman's Team Development model, what behaviors are a team most likely to experience?",opts:["The members establish base-level expectations, develop initial trust, and depend heavily on the team leader for direction","The members encounter anxiety regarding power and control, express differing opinions, challenge leadership, and potentially form small cliques or experience personal conflicts","The members successfully negotiate their specific roles, build strong mutual appreciation, and commit to the shared goals of the team","The members operate extremely efficiently with high motivation, share leadership roles, and take tremendous pride in their collective success"],ans:1},
   {id:85,ch:"AI",q:"When creating a highly effective daily task list, which practice is recommended for managing large and complex academic projects?",opts:["You should schedule the entire project to be completed in one extended work period to keep your train of thought uninterrupted","You should break the large project down into smaller, specific, and measurable tasks that can each be comfortably completed within a single hour or less","You should prioritize the project only after all of your minor, less urgent tasks have been completed first","You should leave the project off your daily task list entirely and rely strictly on the master semester schedule to track it"],ans:1},
   {id:86,ch:"AI",q:"In the SQ3R strategic reading method, what specific actions should a student take during the \"Recite\" phase?",opts:["The student should skim the learning objectives, read the chapter summary, and review the end-of-chapter study questions","The student should create a list of \"who, what, where, when, and why\" questions based directly on the primary headings found in the chapter","The student should read the text continuously without pausing until they have located all the specific answers to their questions","The student should say the answer to their question out loud and then write it down in their notes using their own personal words and phrasing"],ans:3},
-  {id:87,ch:"AI",q:"When sending an email to an online instructor, which of the following practices is recommended to ensure the communication is professional and effective?",opts:["You should include an informative subject line, use a formal professional greeting, and break your message into multiple paragraphs for optimal readability","You should keep the message as short as possible, omitting any greetings or sign-offs, to not waste the instructor's time","You should expect a response within a few hours and send an immediate follow-up email on the exact same day if you have not yet received a reply","You should write in a casual and conversational tone, using abbreviations and slang, to build a friendly relationship with them"],ans:0},
-  {id:88,ch:"AI",q:"According to the guidelines for giving feedback to a team member, which of the following approaches is the most appropriate and effective?",opts:["You should completely avoid asking for permission before delivering the feedback, because waiting might cause the individual to forget the specific negative event","You should compare the team member's performance directly to other highly successful students in the group so they have a clear standard to aim for","You should begin and end the discussion by highlighting what is working well, focus on specific behaviors that can be changed, and avoid using absolutes like \"never.\"","You should point out everything that went wrong all at once, using generalized statements about their overall attitude"],ans:2},
+  {id:87,ch:"AI",q:"When sending an email to an online instructor, which practice is recommended to ensure the communication is professional and effective?",opts:["You should include an informative subject line, use a formal professional greeting, and break your message into multiple paragraphs for optimal readability","You should keep the message as short as possible, omitting any greetings or sign-offs, to not waste the instructor's time","You should expect a response within a few hours and send an immediate follow-up email on the exact same day if you have not yet received a reply","You should write in a casual and conversational tone, using abbreviations and slang, to build a friendly relationship with them"],ans:0},
+  {id:88,ch:"AI",q:"According to the guidelines for giving feedback to a team member, which approach is the most appropriate and effective?",opts:["You should completely avoid asking for permission before delivering the feedback, because waiting might cause the individual to forget the specific negative event","You should compare the team member's performance directly to other highly successful students in the group so they have a clear standard to aim for","You should begin and end the discussion by highlighting what is working well, focus on specific behaviors that can be changed, and avoid using absolutes like \"never.\"","You should point out everything that went wrong all at once, using generalized statements about their overall attitude"],ans:2},
   {id:89,ch:"AI",q:"How can a student most effectively utilize a grading rubric to improve their assignment before submitting?",opts:["The student should completely ignore the rubric until after receiving the final grade, using it only to argue for additional points","The student should put themselves in the place of the instructor and grade their own drafted assignment according to the rubric criteria to identify missing elements","The student should copy the exact phrasing found within the highest scoring column of the rubric and paste it directly into their assignment","The student should only read the rubric after finishing the entire writing process to avoid feeling restricted by the guidelines"],ans:1},
   {id:90,ch:"AI",q:"When approaching a scholarly journal article for a research project, what is the recommended first step to determine if the article is relevant?",opts:["You should immediately read the discussion section in its entirety, as this contains the most detailed explanation of the research findings","You should carefully review the literature review section to gather historical background information and find older reference materials","You should begin by reading the abstract and the provided keywords to quickly decide if the subject matter directly aligns with your research project's goals","You should focus primarily on the methodology section to understand exactly how the researchers gathered their data"],ans:2},
   {id:91,ch:"AI",q:"In the Plan-Monitor-Evaluate model of metacognitive learning, what specific activity takes place during the \"Evaluation\" phase?",opts:["You identify the specific steps you must take to move toward your goal and choose the learning strategies you will use","You continuously track what you have successfully learned, recognize what you do not yet know, and assess whether your current study strategies are functioning properly","You reflect on how well you met your learning objectives after completing a unit of study and consider how your exam preparation strategies could be improved next time","You carefully curate the course content and design meaningful collaborative activities that will lead your team members toward growth"],ans:2},
-  {id:92,ch:"AI",q:"During the \"Norming\" stage of Tuckman's Team Development model, what characteristic behaviors and group dynamics are the team members most likely to exhibit?",opts:["The team members begin to experience high anxiety regarding power and control, express differing opinions, and challenge leadership","The team members operate extremely efficiently with high motivation, share leadership roles based on individual strengths, and take tremendous pride in collective success","The team members establish base-level expectations, identify common similarities, develop initial trust, and depend heavily on the designated team leader for direction","The team members reach consensus on roles and problem-solving processes, build mutual trust, provide objective feedback, and commit strongly to shared collective goals."],ans:3}
+  {id:92,ch:"AI",q:"During the \"Norming\" stage of Tuckman's Team Development model, what characteristic behaviors are the team members most likely to exhibit?",opts:["The team members begin to experience high anxiety regarding power and control, express differing opinions, and challenge leadership","The team members operate extremely efficiently with high motivation, share leadership roles based on individual strengths, and take tremendous pride in collective success","The team members establish base-level expectations, identify common similarities, develop initial trust, and depend heavily on the designated team leader for direction","The team members reach consensus on roles and problem-solving processes, build mutual trust, provide objective feedback, and commit strongly to shared collective goals."],ans:3}
 ];
 
-const LETTERS = ['A','B','C','D'];
+const LETTERS=['A','B','C','D'];
 
-/* ═══════════════ QUIZ STATE ═══════════════ */
-let quizList = [...QUESTIONS];
-let quizAnswers = {};
-let quizFilter = 'all';
+/* ═══════ GLOBAL WRONG BANK (Spaced Repetition memory) ═══════ */
+// Persists across sessions via localStorage
+let srWrongBank = JSON.parse(localStorage.getItem('ssa101_sr') || '[]'); // array of question ids
+function saveSR(){ localStorage.setItem('ssa101_sr', JSON.stringify(srWrongBank)); }
+function addToSR(id){ if(!srWrongBank.includes(id)){ srWrongBank.push(id); saveSR(); } }
+function removeFromSR(id){ srWrongBank=srWrongBank.filter(x=>x!==id); saveSR(); }
 
-function buildQuiz() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = '';
-  const visible = getVisibleQuiz();
-  if (!visible.length) {
-    container.innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px">No questions match this filter.</p>';
-    updateQuizProgress(); return;
-  }
-  visible.forEach((q, idx) => {
-    const answered = quizAnswers[q.id] !== undefined;
-    const chosen = quizAnswers[q.id];
-    const div = document.createElement('div');
-    div.className = 'q-card';
-    div.id = 'qcard-' + q.id;
-    div.style.animationDelay = Math.min(idx * 0.02, 0.5) + 's';
-    div.innerHTML = `
-      <div class="q-meta">
-        <span class="q-num">Q${String(q.id).padStart(2,'0')}</span>
-        <span class="q-chapter">Ch ${q.ch}</span>
-        <span class="q-status-icon" style="opacity:${answered?1:0}">${answered?(chosen===q.ans?'✅':'❌'):''}</span>
-      </div>
-      <div class="q-text">${q.q}</div>
-      <div class="options" id="qopts-${q.id}">
-        ${q.opts.map((o,i)=>{
-          let cls='opt';
-          if(answered){cls+=' disabled'; if(i===q.ans)cls+=' correct'; else if(i===chosen&&chosen!==q.ans)cls+=' wrong';}
-          return `<button class="${cls}" onclick="answerQuiz(${q.id},${i})">
-            <span class="opt-letter">${LETTERS[i]}</span>
-            <span class="opt-text">${o}</span>
-          </button>`;
-        }).join('')}
-      </div>`;
-    container.appendChild(div);
+/* ══════════════════════════════════════════
+   QUIZ MODE
+══════════════════════════════════════════ */
+let quizList=[...QUESTIONS], quizAnswers={}, quizFilter='all';
+
+function buildQuiz(){
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  const vis=getVisibleQuiz();
+  if(!vis.length){ c.innerHTML='<p style="text-align:center;color:var(--muted);padding:40px">No questions match this filter.</p>'; updateQuizProg(); return; }
+  vis.forEach((q,idx)=>{
+    const answered=quizAnswers[q.id]!==undefined;
+    const chosen=quizAnswers[q.id];
+    const div=document.createElement('div');
+    div.className='q-card'; div.id='qcard-'+q.id;
+    div.style.animationDelay=Math.min(idx*.02,.5)+'s';
+    div.innerHTML=`<div class="q-meta"><span class="q-num">Q${String(q.id).padStart(2,'0')}</span><span class="q-chapter">Ch ${q.ch}</span><span class="q-status-icon" style="opacity:${answered?1:0}">${answered?(chosen===q.ans?'✅':'❌'):''}</span></div>
+    <div class="q-text">${q.q}</div>
+    <div class="options" id="qopts-${q.id}">${q.opts.map((o,i)=>{let cls='opt';if(answered){cls+=' disabled';if(i===q.ans)cls+=' correct';else if(i===chosen&&chosen!==q.ans)cls+=' wrong';}return`<button class="${cls}" onclick="answerQuiz(${q.id},${i})"><span class="opt-letter">${LETTERS[i]}</span><span class="opt-text">${o}</span></button>`;}).join('')}</div>`;
+    c.appendChild(div);
   });
-  updateQuizProgress();
+  updateQuizProg();
 }
-
-function getVisibleQuiz() {
+function getVisibleQuiz(){
   if(quizFilter==='all') return quizList;
   if(quizFilter==='unanswered') return quizList.filter(q=>quizAnswers[q.id]===undefined);
   if(quizFilter==='wrong') return quizList.filter(q=>quizAnswers[q.id]!==undefined&&quizAnswers[q.id]!==q.ans);
   if(quizFilter==='correct') return quizList.filter(q=>quizAnswers[q.id]===q.ans);
   return quizList;
 }
-
-function answerQuiz(qid, chosen) {
+function answerQuiz(qid,chosen){
   if(quizAnswers[qid]!==undefined) return;
-  quizAnswers[qid] = chosen;
-  const q = QUESTIONS.find(x=>x.id===qid);
+  quizAnswers[qid]=chosen;
+  const q=QUESTIONS.find(x=>x.id===qid);
+  // Update SR bank
+  if(chosen!==q.ans) addToSR(qid); else removeFromSR(qid);
   document.getElementById('qopts-'+qid).querySelectorAll('.opt').forEach((btn,i)=>{
     btn.classList.add('disabled');
     if(i===q.ans) btn.classList.add('correct');
     else if(i===chosen&&chosen!==q.ans) btn.classList.add('wrong');
   });
-  const card = document.getElementById('qcard-'+qid);
-  const icon = card.querySelector('.q-status-icon');
-  icon.textContent = chosen===q.ans ? '✅' : '❌';
-  icon.style.opacity = '1';
-  updateQuizProgress();
-  if(Object.keys(quizAnswers).length === QUESTIONS.length) showQuizFinish();
+  const card=document.getElementById('qcard-'+qid);
+  const icon=card.querySelector('.q-status-icon');
+  icon.textContent=chosen===q.ans?'✅':'❌'; icon.style.opacity='1';
+  updateQuizProg();
+  if(Object.keys(quizAnswers).length===QUESTIONS.length) showQuizFinish();
 }
-
-function updateQuizProgress() {
-  const total = QUESTIONS.length;
-  const answered = Object.keys(quizAnswers).length;
-  let correct = 0;
-  QUESTIONS.forEach(q=>{ if(quizAnswers[q.id]===q.ans) correct++; });
-  document.getElementById('qProgressFill').style.width = (answered/total*100)+'%';
-  document.getElementById('qProgressText').textContent = `${answered} / ${total} answered`;
-  document.getElementById('qScore').textContent = correct;
-  document.getElementById('qAnswered').textContent = answered;
+function updateQuizProg(){
+  const total=QUESTIONS.length, answered=Object.keys(quizAnswers).length;
+  let correct=0; QUESTIONS.forEach(q=>{if(quizAnswers[q.id]===q.ans)correct++;});
+  document.getElementById('qProgressFill').style.width=(answered/total*100)+'%';
+  document.getElementById('qProgressText').textContent=`${answered} / ${total} answered`;
+  document.getElementById('qScore').textContent=correct;
+  document.getElementById('qAnswered').textContent=answered;
 }
-
-function showQuizFinish() {
-  let correct = 0;
-  QUESTIONS.forEach(q=>{ if(quizAnswers[q.id]===q.ans) correct++; });
-  const pct = Math.round(correct/QUESTIONS.length*100);
-  const emoji = pct>=90?'🏆 Excellent!':pct>=70?'👏 Good job!':'💪 Keep practicing!';
-  document.getElementById('quizFinalMsg').textContent = `You scored ${correct} out of ${QUESTIONS.length} (${pct}%). ${emoji}`;
-  document.getElementById('finishBanner').style.display='block';
+function showQuizFinish(){
+  let correct=0; QUESTIONS.forEach(q=>{if(quizAnswers[q.id]===q.ans)correct++;});
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  const emoji=pct>=90?'🏆 Excellent!':pct>=70?'👏 Good job!':'💪 Keep practicing!';
+  document.getElementById('quizFinalMsg').textContent=`You scored ${correct} out of ${QUESTIONS.length} (${pct}%). ${emoji}`;
+  document.getElementById('quizFinishBanner').style.display='block';
 }
-
-function filterQuiz(mode, btn) {
-  quizFilter = mode;
+function filterQuiz(mode,btn){
+  quizFilter=mode;
   document.querySelectorAll('#quizSection .filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+  btn.classList.add('active'); buildQuiz();
+}
+function shuffleQuiz(){
+  for(let i=quizList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quizList[i],quizList[j]]=[quizList[j],quizList[i]];}
   buildQuiz();
 }
-
-function shuffleQuiz() {
-  for(let i=quizList.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [quizList[i],quizList[j]]=[quizList[j],quizList[i]];
-  }
-  buildQuiz();
-}
-
-function resetQuiz() {
-  quizAnswers = {};
-  quizList = [...QUESTIONS];
-  quizFilter = 'all';
+function resetQuiz(){
+  quizAnswers={}; quizList=[...QUESTIONS]; quizFilter='all';
   document.querySelectorAll('#quizSection .filter-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
-  document.getElementById('finishBanner').style.display='none';
-  buildQuiz();
+  document.getElementById('quizFinishBanner').style.display='none'; buildQuiz();
 }
 
-/* ═══════════════ FLASHCARD STATE ═══════════════ */
-let fcDeck = [...QUESTIONS];
-let fcIndex = 0;
-let fcRatings = {}; // id -> 'knew' | 'forgot'
-let fcIsFlipped = false;
-let fcFilter = 'all';
-
-function buildFCDeck() {
-  if(fcFilter==='all') fcDeck = [...QUESTIONS];
-  else if(fcFilter==='forgot') fcDeck = QUESTIONS.filter(q=>fcRatings[q.id]==='forgot');
-  else if(fcFilter==='knew') fcDeck = QUESTIONS.filter(q=>fcRatings[q.id]==='knew');
-  fcIndex = Math.max(0, Math.min(fcIndex, fcDeck.length-1));
-  renderFC();
+/* ══════════════════════════════════════════
+   FLASHCARD MODE
+══════════════════════════════════════════ */
+let fcDeck=[...QUESTIONS], fcIndex=0, fcRatings={}, fcIsFlipped=false, fcFilter='all';
+function buildFCDeck(){
+  if(fcFilter==='all') fcDeck=[...QUESTIONS];
+  else if(fcFilter==='forgot') fcDeck=QUESTIONS.filter(q=>fcRatings[q.id]==='forgot');
+  else if(fcFilter==='knew') fcDeck=QUESTIONS.filter(q=>fcRatings[q.id]==='knew');
+  fcIndex=Math.max(0,Math.min(fcIndex,fcDeck.length-1)); renderFC();
 }
-
-function renderFC() {
+function renderFC(){
   if(!fcDeck.length){
-    document.getElementById('fcQuestion').textContent = 'No cards in this filter.';
-    document.getElementById('fcAnswer').textContent = '';
-    document.getElementById('fcQNum').textContent = '';
-    document.getElementById('fcCurrent').textContent = 0;
-    document.getElementById('fcTotal').textContent = 0;
-    document.getElementById('fcPrev').disabled = true;
-    document.getElementById('fcNext').disabled = true;
-    return;
+    document.getElementById('fcQuestion').textContent='No cards in this filter.';
+    document.getElementById('fcAnswer').textContent='';
+    document.getElementById('fcQNum').textContent='';
+    document.getElementById('fcCurrent').textContent=0;
+    document.getElementById('fcTotal').textContent=0;
+    document.getElementById('fcPrev').disabled=true;
+    document.getElementById('fcNext').disabled=true; return;
   }
-  const q = fcDeck[fcIndex];
-  // unflip
-  fcIsFlipped = false;
-  const card = document.getElementById('fcCard');
-  card.classList.remove('flipped');
-
-  document.getElementById('fcQNum').textContent = `Q${String(q.id).padStart(2,'0')} · Ch ${q.ch}`;
-  document.getElementById('fcQuestion').textContent = q.q;
-  document.getElementById('fcAnswer').textContent = q.opts[q.ans];
-  document.getElementById('fcCurrent').textContent = fcIndex+1;
-  document.getElementById('fcTotal').textContent = fcDeck.length;
-  document.getElementById('fcPrev').disabled = fcIndex===0;
-  document.getElementById('fcNext').disabled = fcIndex===fcDeck.length-1;
-
-  updateFCStats();
-  checkFCFinish();
+  const q=fcDeck[fcIndex];
+  fcIsFlipped=false; document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcQNum').textContent=`Q${String(q.id).padStart(2,'0')} · Ch ${q.ch}`;
+  document.getElementById('fcQuestion').textContent=q.q;
+  document.getElementById('fcAnswer').textContent=q.opts[q.ans];
+  document.getElementById('fcCurrent').textContent=fcIndex+1;
+  document.getElementById('fcTotal').textContent=fcDeck.length;
+  document.getElementById('fcPrev').disabled=fcIndex===0;
+  document.getElementById('fcNext').disabled=fcIndex===fcDeck.length-1;
+  updateFCStats(); checkFCFinish();
 }
-
-function flipCard() {
-  fcIsFlipped = !fcIsFlipped;
-  document.getElementById('fcCard').classList.toggle('flipped', fcIsFlipped);
-}
-
-function fcMove(dir) {
-  fcIndex = Math.max(0, Math.min(fcDeck.length-1, fcIndex+dir));
-  renderFC();
-}
-
-function rateCard(rating) {
+function flipCard(){ fcIsFlipped=!fcIsFlipped; document.getElementById('fcCard').classList.toggle('flipped',fcIsFlipped); }
+function fcMove(dir){ fcIndex=Math.max(0,Math.min(fcDeck.length-1,fcIndex+dir)); renderFC(); }
+function rateCard(rating){
   if(!fcDeck.length) return;
-  const q = fcDeck[fcIndex];
-  fcRatings[q.id] = rating;
+  const q=fcDeck[fcIndex]; fcRatings[q.id]=rating;
+  if(rating!=='knew') addToSR(q.id); else removeFromSR(q.id);
   updateFCStats();
-  // auto-advance
-  if(fcIndex < fcDeck.length-1) {
-    fcIndex++;
-    renderFC();
-  } else {
-    renderFC();
-    checkFCFinish();
-  }
+  if(fcIndex<fcDeck.length-1){ fcIndex++; renderFC(); } else { renderFC(); checkFCFinish(); }
 }
-
-function updateFCStats() {
-  let knew=0, forgot=0;
-  QUESTIONS.forEach(q=>{
-    if(fcRatings[q.id]==='knew') knew++;
-    else if(fcRatings[q.id]==='forgot') forgot++;
-  });
-  const unseen = QUESTIONS.length - knew - forgot;
-  document.getElementById('fcKnewCount').textContent = knew;
-  document.getElementById('fcForgotCount').textContent = forgot;
-  document.getElementById('fcUnseenCount').textContent = unseen;
+function updateFCStats(){
+  let knew=0,forgot=0; QUESTIONS.forEach(q=>{ if(fcRatings[q.id]==='knew')knew++; else if(fcRatings[q.id]==='forgot')forgot++; });
+  document.getElementById('fcKnewCount').textContent=knew;
+  document.getElementById('fcForgotCount').textContent=forgot;
+  document.getElementById('fcUnseenCount').textContent=QUESTIONS.length-knew-forgot;
 }
-
-function checkFCFinish() {
-  const rated = Object.keys(fcRatings).length;
-  const banner = document.getElementById('fcFinishBanner');
-  if(rated === QUESTIONS.length) {
-    let knew=0;
-    QUESTIONS.forEach(q=>{ if(fcRatings[q.id]==='knew') knew++; });
-    const pct = Math.round(knew/QUESTIONS.length*100);
-    const emoji = pct>=90?'🏆 Excellent!':pct>=70?'👏 Great work!':'💪 Keep going!';
-    document.getElementById('fcFinalMsg').textContent = `You knew ${knew} out of ${QUESTIONS.length} (${pct}%). ${emoji}`;
-    banner.style.display = 'block';
-  } else {
-    banner.style.display = 'none';
-  }
+function checkFCFinish(){
+  const rated=Object.keys(fcRatings).length;
+  if(rated===QUESTIONS.length){
+    let knew=0; QUESTIONS.forEach(q=>{if(fcRatings[q.id]==='knew')knew++;});
+    const pct=Math.round(knew/QUESTIONS.length*100);
+    const emoji=pct>=90?'🏆 Excellent!':pct>=70?'👏 Great work!':'💪 Keep going!';
+    document.getElementById('fcFinalMsg').textContent=`You knew ${knew} out of ${QUESTIONS.length} (${pct}%). ${emoji}`;
+    document.getElementById('fcFinishBanner').style.display='block';
+  } else document.getElementById('fcFinishBanner').style.display='none';
 }
-
-function reviewWrong() {
-  fcFilter = 'forgot';
+function reviewMissedFC(){
+  fcFilter='forgot';
   document.querySelectorAll('#flashSection .filter-btn').forEach((b,i)=>b.classList.toggle('active',i===1));
-  document.getElementById('fcFinishBanner').style.display='none';
-  fcIndex = 0;
-  buildFCDeck();
+  document.getElementById('fcFinishBanner').style.display='none'; fcIndex=0; buildFCDeck();
 }
-
-function resetFC() {
-  fcRatings = {};
-  fcIndex = 0;
-  fcIsFlipped = false;
-  fcFilter = 'all';
+function resetFC(){
+  fcRatings={}; fcIndex=0; fcIsFlipped=false; fcFilter='all';
   document.getElementById('fcFinishBanner').style.display='none';
   document.querySelectorAll('#flashSection .filter-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
   buildFCDeck();
 }
-
-function shuffleFC() {
-  for(let i=fcDeck.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];
-  }
-  fcIndex=0;
-  renderFC();
+function shuffleFC(){
+  for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}
+  fcIndex=0; renderFC();
 }
-
-function filterFC(mode, btn) {
-  fcFilter = mode;
+function filterFC(mode,btn){
+  fcFilter=mode;
   document.querySelectorAll('#flashSection .filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  fcIndex = 0;
-  buildFCDeck();
+  btn.classList.add('active'); fcIndex=0; buildFCDeck();
 }
 
-/* ═══════════════ TAB SWITCH ═══════════════ */
-function switchTab(tab) {
-  document.getElementById('quizSection').style.display = tab==='quiz'?'block':'none';
-  document.getElementById('flashSection').style.display = tab==='flash'?'block':'none';
-  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&tab==='quiz')||(i===1&&tab==='flash')));
+/* ══════════════════════════════════════════
+   EXAM MODE
+══════════════════════════════════════════ */
+let examNumQ=20, examTimeMins=15, examSREnabled=true;
+// runtime
+let examDeck=[], examIndex=0, examAnswers={}, examTimer=null, examSecondsLeft=0, examStartTime=0;
+let examIsReview=[]; // boolean array parallel to examDeck
+
+function setNum(n,btn){ examNumQ=n; document.querySelectorAll('#numOpts .setup-opt').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function setTime(t,btn){ examTimeMins=t; document.querySelectorAll('#timeOpts .setup-opt').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function setSR(v,btn){ examSREnabled=v; document.querySelectorAll('#srOpts .setup-opt').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+
+function startExam(){
+  // Build deck: shuffle QUESTIONS, pick examNumQ
+  let pool=[...QUESTIONS];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  
+  examDeck=[]; examIsReview=[];
+  
+  if(examSREnabled && srWrongBank.length>0){
+    // Insert SR questions into the deck at periodic intervals
+    const srQs=QUESTIONS.filter(q=>srWrongBank.includes(q.id));
+    // shuffle srQs
+    for(let i=srQs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[srQs[i],srQs[j]]=[srQs[j],srQs[i]];}
+    // non-SR pool (exclude SR ids)
+    const nonSR=pool.filter(q=>!srWrongBank.includes(q.id));
+    // Take examNumQ from nonSR, interleave SR every ~5
+    const base=nonSR.slice(0,examNumQ);
+    // merge: insert SR questions every 5 positions
+    let srIdx=0;
+    base.forEach((q,i)=>{
+      examDeck.push(q); examIsReview.push(false);
+      if((i+1)%5===0 && srIdx<srQs.length){
+        examDeck.push(srQs[srIdx++]); examIsReview.push(true);
+      }
+    });
+  } else {
+    examDeck=pool.slice(0,examNumQ);
+    examIsReview=examDeck.map(()=>false);
+  }
+
+  examIndex=0; examAnswers={};
+  examSecondsLeft=examTimeMins>0 ? examTimeMins*60 : Infinity;
+  examStartTime=Date.now();
+
+  // Show running screen
+  document.getElementById('examSetup').style.display='none';
+  document.getElementById('examResults').style.display='none';
+  document.getElementById('examRunning').style.display='block';
+
+  // SR badge
+  document.getElementById('examSRBadgeWrap').style.display=examSREnabled&&srWrongBank.length>0?'flex':'none';
+  document.getElementById('examSRCount').textContent=srWrongBank.length;
+
+  buildDotRow();
+  renderExamQ();
+  if(examTimeMins>0) startTimer();
+  else document.getElementById('examTimerDisplay').textContent='∞';
 }
 
-/* ═══════════════ KEYBOARD SHORTCUTS ═══════════════ */
-document.addEventListener('keydown', e => {
-  if(document.getElementById('flashSection').style.display === 'block') {
-    if(e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); flipCard(); }
-    if(e.key === 'ArrowLeft') fcMove(-1);
-    if(e.key === 'ArrowRight') fcMove(1);
-    if(e.key === '1') rateCard('forgot');
-    if(e.key === '2') rateCard('knew');
+function startTimer(){
+  clearInterval(examTimer);
+  examTimer=setInterval(()=>{
+    examSecondsLeft--;
+    const m=Math.floor(examSecondsLeft/60), s=examSecondsLeft%60;
+    const el=document.getElementById('examTimerDisplay');
+    el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.className=examSecondsLeft<=60?'danger':examSecondsLeft<=120?'warn':'';
+    if(examSecondsLeft<=0){ clearInterval(examTimer); timeUp(); }
+  },1000);
+  // initial display
+  const m=Math.floor(examSecondsLeft/60),s=examSecondsLeft%60;
+  document.getElementById('examTimerDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function timeUp(){
+  // auto-submit
+  showExamResults(true);
+}
+
+function buildDotRow(){
+  const row=document.getElementById('examDotRow');
+  row.innerHTML='';
+  examDeck.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='exam-dot'+(i===0?' current':'');
+    d.id='edot-'+i;
+    row.appendChild(d);
+  });
+}
+
+function updateDots(){
+  examDeck.forEach((_,i)=>{
+    const d=document.getElementById('edot-'+i);
+    if(!d) return;
+    d.className='exam-dot';
+    if(i===examIndex) d.classList.add('current');
+    else if(examAnswers[i]!==undefined){
+      const q=examDeck[i];
+      d.classList.add(examAnswers[i]===q.ans?'correct-dot':'wrong-dot');
+    }
+    if(examIsReview[i]) d.classList.add('review-dot');
+  });
+}
+
+function renderExamQ(){
+  if(examIndex>=examDeck.length){ showExamResults(false); return; }
+  const q=examDeck[examIndex];
+  const isReview=examIsReview[examIndex];
+  const answered=examAnswers[examIndex]!==undefined;
+  const chosen=examAnswers[examIndex];
+
+  // meta
+  const metaEl=document.getElementById('examQMeta');
+  metaEl.innerHTML=`<span class="exam-qnum">Q${examIndex+1}</span><span class="exam-ch">Ch ${q.ch}</span>`;
+  if(isReview){
+    metaEl.innerHTML+=`<span class="review-badge">📌 Review — ôn lại câu sai trước đó</span>`;
+  }
+  document.getElementById('examQLabel').textContent=`Q ${examIndex+1} / ${examDeck.length}`;
+  document.getElementById('examQText').textContent=q.q;
+
+  // options
+  const optsEl=document.getElementById('examQOpts');
+  optsEl.innerHTML=q.opts.map((o,i)=>{
+    let cls='opt';
+    if(answered){ cls+=' disabled'; if(i===q.ans)cls+=' correct'; else if(i===chosen&&chosen!==q.ans)cls+=' wrong'; }
+    return`<button class="${cls}" onclick="answerExam(${i})"><span class="opt-letter">${LETTERS[i]}</span><span class="opt-text">${o}</span></button>`;
+  }).join('');
+
+  // explain
+  const explainEl=document.getElementById('examExplain');
+  if(answered){
+    explainEl.style.display='block';
+    explainEl.textContent=chosen===q.ans
+      ? `✅ Correct! The answer is: ${q.opts[q.ans]}`
+      : `❌ The correct answer is: ${q.opts[q.ans]}`;
+  } else {
+    explainEl.style.display='none';
+  }
+
+  // next button
+  const nextBtn=document.getElementById('examNextBtn');
+  nextBtn.style.display=answered?'block':'none';
+  const isLast=examIndex===examDeck.length-1;
+  nextBtn.textContent=isLast?'Submit Exam ✓':'Next →';
+
+  updateDots();
+  // correct/wrong counts
+  let c=0,w=0;
+  Object.keys(examAnswers).forEach(i=>{ const q2=examDeck[i]; if(examAnswers[i]===q2.ans)c++; else w++; });
+  document.getElementById('examCorrectCount').textContent=c;
+  document.getElementById('examWrongCount').textContent=w;
+}
+
+function answerExam(chosen){
+  if(examAnswers[examIndex]!==undefined) return;
+  examAnswers[examIndex]=chosen;
+  const q=examDeck[examIndex];
+  // Update SR bank
+  if(chosen!==q.ans) addToSR(q.id); else removeFromSR(q.id);
+  renderExamQ();
+}
+
+function examNext(){
+  if(examIndex===examDeck.length-1){ showExamResults(false); return; }
+  examIndex++;
+  // Animate card
+  const card=document.getElementById('examQCard');
+  card.style.opacity='0'; card.style.transform='translateY(12px)';
+  setTimeout(()=>{ renderExamQ(); card.style.transition='opacity .25s,transform .25s'; card.style.opacity='1'; card.style.transform='translateY(0)'; setTimeout(()=>{ card.style.transition=''; },300); },100);
+}
+
+function showExamResults(timedOut){
+  clearInterval(examTimer);
+  document.getElementById('examRunning').style.display='none';
+  document.getElementById('examResults').style.display='block';
+
+  const total=examDeck.length;
+  let correct=0,wrong=0;
+  examDeck.forEach((q,i)=>{ if(examAnswers[i]===q.ans)correct++; else wrong++; });
+  const pct=Math.round(correct/total*100);
+  const elapsed=Math.round((Date.now()-examStartTime)/1000);
+  const em=Math.floor(elapsed/60), es=elapsed%60;
+
+  document.getElementById('resultPct').textContent=pct+'%';
+  document.getElementById('resultArc').style.strokeDashoffset=314-(314*pct/100);
+  document.getElementById('rTotal').textContent=total;
+  document.getElementById('rCorrect').textContent=correct;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rTime').textContent=examTimeMins>0?`${em}m ${es}s`:'—';
+
+  const emoji=pct>=90?'🏆 Xuất sắc!':pct>=70?'👏 Làm tốt lắm!':pct>=50?'💪 Cần ôn thêm!':'📚 Review nhiều hơn nhé!';
+  const extra=timedOut?' ⏱ Hết giờ!':'';
+  document.getElementById('resultMsg').textContent=`${correct}/${total} câu đúng (${pct}%). ${emoji}${extra}`;
+
+  // Breakdown
+  const list=document.getElementById('resultBreakdownList');
+  list.innerHTML='';
+  examDeck.forEach((q,i)=>{
+    const chosen=examAnswers[i];
+    const isCorrect=chosen===q.ans;
+    const isReview=examIsReview[i];
+    const unanswered=chosen===undefined;
+    const div=document.createElement('div');
+    div.className='rb-item';
+    div.style.animationDelay=(i*.015)+'s';
+    const chosenText=unanswered?'(unanswered)':q.opts[chosen];
+    div.innerHTML=`
+      <div class="rb-top">
+        <span class="rb-icon">${unanswered?'⬜':isCorrect?'✅':'❌'}</span>
+        <div class="rb-qtext">${isReview?'<span style="color:#a78bfa;font-size:11px;font-weight:700;">📌 Review · </span>':''}Q${i+1}. ${q.q}</div>
+      </div>
+      <div class="rb-answers">
+        ${!isCorrect&&!unanswered?`<div class="rb-ans wrong-ans">Your answer: ${chosenText}</div>`:''}
+        ${unanswered?`<div class="rb-ans wrong-ans">Not answered</div>`:''}
+        <div class="rb-ans correct-ans">✓ ${q.opts[q.ans]}</div>
+      </div>`;
+    list.appendChild(div);
+  });
+
+  // Smooth arc animation
+  setTimeout(()=>{
+    document.getElementById('resultArc').style.transition='stroke-dashoffset 1s ease';
+    document.getElementById('resultArc').style.strokeDashoffset=314-(314*pct/100);
+  },100);
+}
+
+function retakeExam(){ startExam(); }
+function showExamSetup(){
+  document.getElementById('examSetup').style.display='block';
+  document.getElementById('examRunning').style.display='none';
+  document.getElementById('examResults').style.display='none';
+}
+
+/* ══════════════════════════════════════════
+   TAB SWITCH
+══════════════════════════════════════════ */
+function switchTab(tab){
+  document.getElementById('quizSection').style.display=tab==='quiz'?'block':'none';
+  document.getElementById('flashSection').style.display=tab==='flash'?'block':'none';
+  document.getElementById('examSection').style.display=tab==='exam'?'block':'none';
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',(i===0&&tab==='quiz')||(i===1&&tab==='flash')||(i===2&&tab==='exam'));
+  });
+}
+
+/* ══════════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('flashSection').style.display!=='none'){
+    if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();flipCard();}
+    if(e.key==='ArrowLeft') fcMove(-1);
+    if(e.key==='ArrowRight') fcMove(1);
+    if(e.key==='1') rateCard('forgot');
+    if(e.key==='2') rateCard('knew');
+  }
+  if(document.getElementById('examSection').style.display!=='none'){
+    if(document.getElementById('examRunning').style.display!=='none'){
+      if(e.key==='Enter'&&document.getElementById('examNextBtn').style.display!=='none') examNext();
+    }
   }
 });
 
-/* ═══════════════ INIT ═══════════════ */
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
 buildQuiz();
 buildFCDeck();
 </script>
